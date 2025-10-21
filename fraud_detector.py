@@ -313,16 +313,16 @@ def main():
     detector = InsuranceFraudDetector()
     
     # Generate sample data
-    print("📊 Generating sample insurance claims data...")
+    print("[INFO] Generating sample insurance claims data...")
     data = detector.generate_sample_data(n_samples=1000)
     print(f"   Generated {len(data)} claims ({data['is_fraud'].sum()} fraudulent)")
     print()
     
     # Train the model
-    print("🔧 Training fraud detection models...")
+    print("[INFO] Training fraud detection models...")
     metrics = detector.train(data)
     print()
-    print("📈 Model Performance:")
+    print("[RESULTS] Model Performance:")
     print(f"   Accuracy: {metrics['accuracy']:.2%}")
     print(f"   ROC-AUC Score: {metrics['roc_auc']:.3f}")
     print(f"   Cross-Validation Score: {metrics['cross_val_score']:.2%}")
@@ -332,7 +332,7 @@ def main():
     print()
     
     # Test with sample claims
-    print("🔍 Testing Fraud Detection on Sample Claims:")
+    print("[TEST] Testing Fraud Detection on Sample Claims:")
     print("-" * 70)
     
     # Test Case 1: Normal claim
@@ -348,7 +348,7 @@ def main():
     }
     
     result1 = detector.predict(normal_claim)
-    print("\n✅ Test Case 1: Normal Claim")
+    print("\n[PASS] Test Case 1: Normal Claim")
     print(f"   Claim Amount: ${normal_claim['claim_amount']:,}")
     print(f"   Fraud Probability: {result1['fraud_probability']:.1f}%")
     print(f"   Risk Level: {result1['risk_level']}")
@@ -367,14 +367,14 @@ def main():
     }
     
     result2 = detector.predict(suspicious_claim)
-    print("\n⚠️  Test Case 2: Suspicious Claim")
+    print("\n[WARNING] Test Case 2: Suspicious Claim")
     print(f"   Claim Amount: ${suspicious_claim['claim_amount']:,}")
     print(f"   Fraud Probability: {result2['fraud_probability']:.1f}%")
     print(f"   Risk Level: {result2['risk_level']}")
     print(f"   Recommendation: {result2['recommendation']}")
     
     print("\n" + "=" * 70)
-    print("✅ Fraud Detection System Ready for Production!")
+    print("[SUCCESS] Fraud Detection System Ready for Production!")
     print("=" * 70)
 
 
